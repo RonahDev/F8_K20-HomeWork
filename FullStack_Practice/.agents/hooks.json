@@ -1,0 +1,42 @@
+{
+    "privacy-block": {
+        "enabled": true,
+        "PreToolUse": [
+            {
+                "matcher": ".*",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node \"$(git rev-parse --show-toplevel)/.agents/kit-hooks/privacy-block.mjs\" --platform antigravity",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ]
+    },
+    "scout-block": {
+        "enabled": true,
+        "PreToolUse": [
+            {
+                "matcher": ".*",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node \"$(git rev-parse --show-toplevel)/.agents/kit-hooks/scout-block.mjs\" --platform antigravity",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ]
+    },
+    "language-prompt": {
+        "enabled": true,
+        "PreInvocation": [
+            {
+                "type": "command",
+                "command": "node \"$(git rev-parse --show-toplevel)/.agents/kit-hooks/language-prompt.mjs\" --platform antigravity",
+                "timeout": 10
+            }
+        ]
+    }
+}
